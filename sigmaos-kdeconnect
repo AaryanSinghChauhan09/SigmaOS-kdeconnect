@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# sigmaos-kdeconnect — KDE Connect device manager for SigmaOS.
+# List paired devices, send ping, check daemon status.
+# Complements gsconnect (GNOME) with the kdeconnect-cli backend.
+# Inspired by kdeconnect-cli(1), KDE Connect indicator, and GSConnect.
+#
+# Commands:
+#   sigmaos-kdeconnect status          Daemon + device state
+#   sigmaos-kdeconnect devices         List paired/trusted devices
+#   sigmaos-kdeconnect ping DEVICE     Ping a device
+#   sigmaos-kdeconnect info DEVICE     Device details
+#   sigmaos-kdeconnect rpc DEVICE TYPE BODY   Send RPC (e.g. ping)
+#   -h, --help                         Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 kdeconnect-cli missing.
+
+set -u
+PROG="sigmaos-kdeconnect"
+KC="${SIGMAOS_KDECONNECT_CLI:-kdeconnect-cli}"
+SYSTEMCTL="${SIGMAOS_SYSTEMCTL:-systemctl}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  status          Daemon + devices
+  devices         List paired devices
+  ping DEVICE     Ping device
+  info DEVICE     Device info
+  rpc DEVICE TYPE BODY   Send RPC package
+  -h, --help      Show this help
+EOF
+}
+
+have_kc() {
+    command -v "$KC" >/dev/null 2>&1 || {
+        echo "$PROG: kdeconnect-cli not installed (sudo pacman -S kdeconnect)" >&2; return 2; }
+}
+
+cmd_status() {
+    have_kc || return 2
+    local st
+    st=$($SYSTEMCTL --user is-active kdeconnectd 2>/dev/null || echo unknown)
+    [[ "$st" == unknown ]] && { pgrep -f kdeconnectd >/dev/null && st=running || st=not-running; }
+    echo "Daemon: $st"
+    echo
+    cmd_devices
+}
+
+cmd_devices() {
+    have_kc || return 2
+    "$KC" -l 2>/dev/null || echo "(no devices / daemon not running)"
+}
+
+cmd_ping() {
+    have_kc || return 2
+    local dev="${1:-}"
+    [[ -n "$dev" ]] || { echo "Usage: $PROG ping DEVICE" >&2; return 1; }
+    "$KC" -d "$dev" --ping 2>&1 && echo "ping sent to $dev"
+}
+
+cmd_info() {
+    have_kc || return 2
+    local dev="${1:-}"
+    [[ -n "$dev" ]] || { echo "Usage: $PROG info DEVICE" >&2; return 1; }
+    "$KC" -d "$dev" --info 2>/dev/null || "$KC" -l 2>/dev/null | grep -A5 "$dev"
+}
+
+cmd_rpc() {
+    have_kc || return 2
+    local dev="${1:-}" type="${2:-}" body="${3:-}"
+    [[ -n "$dev" && -n "$type" ]] || { echo "Usage: $PROG rpc DEVICE TYPE BODY" >&2; return 1; }
+    "$KC" -d "$dev" --send-packet-type "$type" ${body:+--payload "$body"} 2>&1 || \
+        "$KC" -d "$dev" --type "$type" ${body:+--message "$body"} 2>&1
+}
+
+case "${1:-status}" in
+    status)   cmd_status ;;
+    devices)  cmd_devices ;;
+    ping)     shift; cmd_ping "$@" ;;
+    info)     shift; cmd_info "$@" ;;
+    rpc)      shift; cmd_rpc "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    "")       cmd_status ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
