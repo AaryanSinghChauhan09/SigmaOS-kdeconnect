@@ -1,6 +1,6 @@
 ---
 name: sigmaos-kdeconnect-maintenance
-description: Maintain SigmaOS-kdeconnect (sigmaos): KDE Connect device manager — devices/ping/rpc.
+description: "Maintain SigmaOS-kdeconnect (sigmaos): KDE Connect device manager — devices/ping/rpc."
 ---
 
 # SigmaOS-kdeconnect Maintenance & Parity Skill
