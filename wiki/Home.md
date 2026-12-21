@@ -4,7 +4,7 @@ KDE Connect device manager — devices/ping/rpc.
 
 ## Overview
 
-`SigmaOS-kdeconnect` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-kdeconnect` — KDE Connect device manager — devices/ping/rpc. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
