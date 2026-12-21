@@ -1,12 +1,11 @@
 # Changelog
 
-All notable changes to `SigmaOS-kdeconnect` are documented in this file.
-
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
-
-## [Unreleased]
+## Unreleased
 
 ### Added
 
-- Initial SigmaOS component implementation: KDE Connect device manager — devices/ping/rpc.
+- initial kdeconnect component (2026-12-06, `4d826df`)
+
+### Changed
+
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `01bff9b`)
