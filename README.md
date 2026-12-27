@@ -2,8 +2,8 @@
 
 - **Description:** KDE Connect device manager — devices/ping/rpc.
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-kdeconnect`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-kdeconnect`
 - **Tests:** `tests/` present
 - **Provides:** `mobile`
 
@@ -27,10 +27,6 @@ bash -n clean
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-kdeconnect --help
 ```
 
@@ -42,7 +38,8 @@ bash -n clean
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-kdeconnect
+./sigmaos-kdeconnect
 ```
 
 ## Agent notes
