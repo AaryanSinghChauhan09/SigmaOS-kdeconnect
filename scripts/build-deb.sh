@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: KDE Connect device manager — devices/ping/rpc.
- KDE Connect device manager — devices/ping/rpc.
+ SigmaOS component: KDE Connect device manager — devices/ping/rpc.
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
