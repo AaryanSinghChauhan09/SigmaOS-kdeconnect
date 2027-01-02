@@ -1,6 +1,7 @@
 ## SigmaOS-kdeconnect
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-kdeconnect — Development Plan
 - [kdeconnect_Wiki](kdeconnect_Wiki.md) — SigmaOS-kdeconnect Component Wiki
 
 ## Fleet
