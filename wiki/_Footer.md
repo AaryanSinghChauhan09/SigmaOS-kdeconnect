@@ -1,0 +1,1 @@
+**SigmaOS-kdeconnect** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-kdeconnect) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-kdeconnect/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
